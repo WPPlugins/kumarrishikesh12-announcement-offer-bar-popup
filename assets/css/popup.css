@@ -1,0 +1,237 @@
+/* Popup Offer Banner — overlay + pre-built templates */
+.rishii-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+.rishii-popup-overlay.rishii-popup--show {
+    display: flex;
+}
+@media (max-width: 768px) {
+    .rishii-popup-overlay.rishii-popup--hide-mobile {
+        display: none !important;
+    }
+    .rishii-popup-overlay .rishii-popup-box {
+        max-width: var(--rishii-popup-img-w-m, 480px);
+    }
+}
+.rishii-popup-box {
+    position: relative;
+    width: 100%;
+    /* Banner popups set --rishii-popup-img-w / --rishii-popup-img-w-m on the
+       box (see rishii_render_popup); templates fall back to 480 px. */
+    max-width: var(--rishii-popup-img-w, 480px);
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: rishii-popup-in 0.25s ease-out;
+}
+@keyframes rishii-popup-in {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+.rishii-popup-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    border: 0;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+}
+.rishii-popup-card {
+    text-align: center;
+    padding: 40px 32px 32px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+.rishii-popup-badge {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.rishii-popup-title { margin: 0 0 12px; font-size: 32px; line-height: 1.15; font-weight: 800; color: inherit; }
+.rishii-popup-text { margin: 0 0 24px; font-size: 16px; line-height: 1.55; color: inherit; }
+.rishii-popup-foot { margin: 18px 0 0; font-size: 12px; letter-spacing: 0.5px; opacity: 0.75; }
+/* Explicit title / text colours per template — WordPress admin and some
+   themes set h2 / p colours of their own, which made the title almost
+   invisible on the dark templates. These rules win over those. */
+.rishii-popup--diwali-gold .rishii-popup-title,
+.rishii-popup--diwali-gold .rishii-popup-text { color: #f5c542; }
+.rishii-popup--flash-sale .rishii-popup-title,
+.rishii-popup--flash-sale .rishii-popup-text { color: #ffffff; }
+.rishii-popup--minimal .rishii-popup-title,
+.rishii-popup--minimal .rishii-popup-text { color: #111111; }
+.rishii-popup--elegant .rishii-popup-title,
+.rishii-popup--elegant .rishii-popup-text { color: #d4af37; }
+.rishii-popup--festive-green .rishii-popup-title,
+.rishii-popup--festive-green .rishii-popup-text { color: #ffffff; }
+.rishii-popup-btn {
+    display: inline-block;
+    padding: 14px 34px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.rishii-popup-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3); }
+.rishii-popup-image { display: block; width: 100%; height: auto; border-radius: 16px; }
+.rishii-popup-countdown { margin-top: 20px; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+.rishii-popup-countdown-label { opacity: 0.8; font-weight: 600; margin-right: 6px; }
+.rishii-popup-countdown-time { font-variant-numeric: tabular-nums; }
+.rishii-popup-coupon { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.rishii-popup-coupon-code { padding: 8px 14px; border: 1px dashed currentColor; border-radius: 8px; font-weight: 800; letter-spacing: 2px; background: rgba(128, 128, 128, 0.12); }
+.rishii-popup-coupon-copy { padding: 8px 18px; border-radius: 999px; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; background: rgba(128, 128, 128, 0.25); color: inherit; }
+.rishii-popup-banner { text-align: center; padding: 24px 24px 28px; box-sizing: border-box; }
+.rishii-popup-banner .rishii-popup-title { margin: 0 0 10px; font-size: 28px; line-height: 1.2; font-weight: 800; color: #111111; }
+.rishii-popup-banner .rishii-popup-text { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: #111111; }
+.rishii-popup-banner-image { margin: 0 0 18px; }
+.rishii-popup-banner-image img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.rishii-popup-banner .rishii-popup-countdown { margin-top: 0; margin-bottom: 18px; color: #111111; }
+.rishii-popup-banner .rishii-popup-coupon { margin-top: 0; }
+.rishii-popup-banner .rishii-popup-coupon-copy { background: #111111; color: #ffffff; }
+.rishii-popup-banner .rishii-popup-foot { margin: 18px 0 0; font-size: 12px; letter-spacing: 0.5px; opacity: 0.6; color: #111111; }
+.rishii-popup-extras { padding: 20px 24px 24px; text-align: center; }
+/* Templates — professional sale designs */
+.rishii-popup--diwali-gold { background: linear-gradient(160deg, #3a2503 0%, #1a1a1a 60%); color: #f5c542; border: 2px solid #f5c542; }
+.rishii-popup--diwali-gold .rishii-popup-badge { background: rgba(245, 197, 66, 0.16); color: #f5c542; border: 1px solid rgba(245, 197, 66, 0.45); }
+.rishii-popup--diwali-gold .rishii-popup-btn { background: #f5c542; color: #1a1a1a; }
+.rishii-popup--flash-sale { background: linear-gradient(160deg, #ef4444 0%, #b91c1c 70%); color: #fff; }
+.rishii-popup--flash-sale .rishii-popup-badge { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); }
+.rishii-popup--flash-sale .rishii-popup-btn { background: #fff; color: #b91c1c; }
+.rishii-popup--minimal { background: #fff; color: #111; border: 1px solid #e5e5e5; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12); }
+.rishii-popup--minimal .rishii-popup-badge { background: #f3f4f6; color: #111; border: 1px solid #e5e7eb; }
+.rishii-popup--minimal .rishii-popup-btn { background: #111; color: #fff; }
+.rishii-popup--minimal .rishii-popup-foot { opacity: 0.6; }
+.rishii-popup--elegant { background: linear-gradient(160deg, #262626 0%, #000 65%); color: #d4af37; border: 2px solid #d4af37; }
+.rishii-popup--elegant .rishii-popup-badge { background: rgba(212, 175, 55, 0.14); color: #d4af37; border: 1px solid rgba(212, 175, 55, 0.45); }
+.rishii-popup--elegant .rishii-popup-btn { background: #d4af37; color: #000; }
+.rishii-popup--festive-green { background: linear-gradient(160deg, #166534 0%, #052e16 70%); color: #fff; }
+.rishii-popup--festive-green .rishii-popup-badge { background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); }
+.rishii-popup--festive-green .rishii-popup-btn { background: #fbbf24; color: #052e16; }
+.rishii-popup--festive-green .rishii-popup-coupon-copy { background: #fbbf24; color: #052e16; }
+.rishii-popup--diwali-gold .rishii-popup-coupon-copy { background: #f5c542; color: #1a1a1a; }
+.rishii-popup--flash-sale .rishii-popup-coupon-copy { background: #fff; color: #b91c1c; }
+.rishii-popup--minimal .rishii-popup-coupon-copy { background: #111; color: #fff; }
+.rishii-popup--elegant .rishii-popup-coupon-copy { background: #d4af37; color: #000; }
+.rishii-popup--black-friday { background: linear-gradient(160deg, #1f2937 0%, #000 65%); color: #facc15; border: 2px solid #facc15; }
+.rishii-popup--black-friday .rishii-popup-badge { background: rgba(250, 204, 21, 0.16); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.5); }
+.rishii-popup--black-friday .rishii-popup-btn { background: #facc15; color: #111; }
+.rishii-popup--black-friday .rishii-popup-coupon-copy { background: #facc15; color: #111; }
+.rishii-popup--new-year { background: linear-gradient(160deg, #1e1b4b 0%, #0f172a 70%); color: #fbbf24; border: 2px solid #fbbf24; }
+.rishii-popup--new-year .rishii-popup-badge { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); }
+.rishii-popup--new-year .rishii-popup-btn { background: #fbbf24; color: #0f172a; }
+.rishii-popup--new-year .rishii-popup-coupon-copy { background: #fbbf24; color: #0f172a; }
+.rishii-popup--valentines-day { background: linear-gradient(160deg, #9d174d 0%, #500724 70%); color: #fff; }
+.rishii-popup--valentines-day .rishii-popup-badge { background: rgba(251, 207, 232, 0.18); color: #fbcfe8; border: 1px solid rgba(251, 207, 232, 0.5); }
+.rishii-popup--valentines-day .rishii-popup-btn { background: #ec4899; color: #fff; }
+.rishii-popup--valentines-day .rishii-popup-coupon-copy { background: #ec4899; color: #fff; }
+.rishii-popup--eid { background: linear-gradient(160deg, #065f46 0%, #022c22 70%); color: #fbbf24; border: 2px solid #fbbf24; }
+.rishii-popup--eid .rishii-popup-badge { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); }
+.rishii-popup--eid .rishii-popup-btn { background: #fbbf24; color: #022c22; }
+.rishii-popup--eid .rishii-popup-coupon-copy { background: #fbbf24; color: #022c22; }
+.rishii-popup--rakhi { background: linear-gradient(160deg, #9a3412 0%, #431407 70%); color: #fdba74; border: 2px solid #fdba74; }
+.rishii-popup--rakhi .rishii-popup-badge { background: rgba(253, 186, 116, 0.16); color: #fdba74; border: 1px solid rgba(253, 186, 116, 0.5); }
+.rishii-popup--rakhi .rishii-popup-btn { background: #f97316; color: #fff; }
+.rishii-popup--rakhi .rishii-popup-coupon-copy { background: #f97316; color: #fff; }
+.rishii-popup--independence-day { background: linear-gradient(160deg, #b45309 0%, #166534 70%); color: #fff; }
+.rishii-popup--independence-day .rishii-popup-badge { background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.55); }
+.rishii-popup--independence-day .rishii-popup-btn { background: #fff; color: #166534; }
+.rishii-popup--independence-day .rishii-popup-coupon-copy { background: #fff; color: #166534; }
+.rishii-popup--chhath-pooja { background: linear-gradient(160deg, #ea580c 0%, #7c2d12 70%); color: #ffedd5; border: 2px solid #fbbf24; }
+.rishii-popup--chhath-pooja .rishii-popup-badge { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); }
+.rishii-popup--chhath-pooja .rishii-popup-btn { background: #f59e0b; color: #431407; }
+.rishii-popup--chhath-pooja .rishii-popup-coupon-copy { background: #f59e0b; color: #431407; }
+
+/* Admin: template picker grid (Popup Templates tab) — 3 per row, 2 on
+   narrower screens, 1 on phones. Each card shows the real popup design. */
+.rishii-template-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 1200px) { .rishii-template-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .rishii-template-grid { grid-template-columns: 1fr; } }
+.rishii-template-card { display: block; padding: 12px; border: 1px solid #dcdcde; background: #fff; border-radius: 8px; cursor: pointer; }
+.rishii-template-card.rishii-template-selected { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.rishii-template-mini { margin-top: 8px; }
+.rishii-template-mini .rishii-popup-card { width: 100%; }
+
+.rishii-template-create { border: 2px dotted #8c8f94; text-align: center; text-decoration: none; color: #1d2327; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px; }
+.rishii-template-create:hover { border-color: #2271b1; color: #2271b1; }
+.rishii-template-create-plus { font-size: 40px; line-height: 1; font-weight: 300; margin-bottom: 8px; }
+
+.rishii-popup-intro { background: #f0f6fc; border-left: 4px solid #2271b1; padding: 12px 16px; font-size: 14px; font-weight: 600; }
+
+.rishii-template-locked { cursor: not-allowed; opacity: .65; }
+.rishii-template-locked:hover { border-color: #8c8f94; color: #1d2327; }
+
+.rishii-section-actions { display: flex; align-items: center; gap: 12px; }
+
+/* Header Offer Bar Text tab: bar design gallery. The grid must fit
+   the page, not the content inside the cards: the preview track holds
+   the text twice (a seamless loop), so a card's content is far wider
+   than a card should be. minmax(0, 1fr) lets a column shrink below
+   its content, and min-width: 0 on the card lets the card shrink too
+   — without these the grid blew out to ~4500px wide, one huge card
+   per row, with horizontal scrolling. */
+.rishii-bar-design-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1200px) { .rishii-bar-design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .rishii-bar-design-grid { grid-template-columns: minmax(0, 1fr); } }
+.rishii-bar-design-card { display: block; min-width: 0; overflow: hidden; padding: 8px; border: 1px solid #dcdcde; background: #fff; border-radius: 8px; cursor: pointer; }
+/* The blank "Start from scratch" card: a dashed box with a +, like
+   Runline's blank card — no bar preview, just a place to begin. */
+.rishii-bar-design-card--blank .rishii-bar-design-blank { display: flex; align-items: center; justify-content: center; min-height: 76px; border: 2px dashed #c3c4c7; border-radius: 4px; background: #f6f7f7; color: #8c8f94; }
+.rishii-bar-design-plus { font-size: 32px; line-height: 1; font-weight: 300; }
+.rishii-bar-design-title { display: block; margin-top: 8px; font-size: 14px; line-height: 1.3; }
+.rishii-bar-design-card .description { display: block; margin-top: 2px; font-size: 12px; }
+.rishii-bar-design-card.rishii-template-selected { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+/* Gallery cards: the same live preview, smaller. (See the live preview
+   rules below for the shared .rishii-bar-preview styles.) */
+.rishii-bar-design-filter-active { border-color: #2271b1 !important; color: #2271b1 !important; }
+
+/* Header Offer Bar Text tab: live preview strip above the gallery. */
+.rishii-bar-preview { position: relative; display: flex; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; padding: 9px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; margin-bottom: 12px; box-sizing: border-box; min-width: 0; }
+.rishii-bar-preview--static { justify-content: center; }
+.rishii-bar-preview-label { display: inline-flex; align-items: center; flex-shrink: 0; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+/* Scrolling mode: the label stays put on the left while the text
+   scrolls underneath it, like on the site. */
+.rishii-bar-preview--scroll .rishii-bar-preview-label { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0; z-index: 2; }
+.rishii-bar-preview-track { display: inline-block; white-space: nowrap; flex-shrink: 0; width: max-content; min-width: 0; }
+/* Seamless loop: the track holds the text twice, so translating it
+   by half its width loops without a gap. */
+.rishii-bar-preview--scroll .rishii-bar-preview-track { animation: rishii-bar-preview-scroll linear infinite; }
+@keyframes rishii-bar-preview-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+#rishii-bar-design-search { margin-right: 8px; }
+/* Gallery cards: the same live preview, smaller, on top of the card.
+   Like Runline's thumbnails, the card preview is a picture: nothing
+   inside it can be clicked (pointer-events: none), so clicking a card
+   only picks the design — the Copy button still works in the live
+   preview strip above the gallery and on the site itself. */
+.rishii-bar-design-preview { font-size: 12px; padding: 6px 8px; margin-top: 0; margin-bottom: 0; pointer-events: none; }
+/* Offers in the preview (strip + cards): the same countdown and
+   coupon as on the site. In Scrolling mode they sit fixed on the
+   right, like the label on the left. */
+.rishii-ticker-offers { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.rishii-bar-preview--scroll .rishii-ticker-offers { position: absolute; right: 0; top: 0; bottom: 0; z-index: 2; padding: 0 10px; background: inherit; }
+.rishii-ticker-countdown { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rishii-ticker-coupon { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 8px; border: 1px dashed currentColor; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rishii-ticker-coupon-code { letter-spacing: 0.03em; }
+.rishii-ticker-copy { border: 0; border-radius: 3px; background: var(--rishii-color, #111111); color: var(--rishii-bg, #ffffff); font-size: 11px; font-weight: 700; padding: 3px 8px; cursor: pointer; white-space: nowrap; }

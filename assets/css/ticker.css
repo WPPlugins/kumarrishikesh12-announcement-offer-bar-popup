@@ -1,0 +1,181 @@
+/* Header Offer Bar — scrolling announcement bar */
+.rishii-ticker {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 9px 40px 9px 12px;
+    position: relative;
+    box-sizing: border-box;
+}
+.rishii-ticker-track {
+    display: inline-flex;
+    align-items: center;
+    min-width: 100%;
+    animation: rishii-scroll 30s linear infinite;
+    will-change: transform;
+}
+/* Scrolling mode: single copy, starts fully off-screen right,
+   travels left, exits fully off-screen left, then repeats.
+   (Old code started at translateX(0) with a duplicated copy,
+   so the text was already cut off on the left at the start.) */
+.rishii-ticker--scroll {
+    padding-left: 0;
+}
+.rishii-ticker--scroll .rishii-ticker-track {
+    width: max-content;
+    min-width: 0;
+}
+.rishii-ticker:hover .rishii-ticker-track {
+    animation-play-state: paused;
+}
+/* Static mode: centred, no movement */
+.rishii-ticker--static {
+    text-align: center;
+    padding: 9px 40px 9px 12px;
+}
+.rishii-ticker--static .rishii-ticker-track {
+    animation: none;
+    justify-content: center;
+    width: 100%;
+    white-space: normal;
+}
+.rishii-ticker--static .rishii-ticker-link {
+    justify-content: center;
+}
+.rishii-ticker-segment {
+    padding-right: 0;
+    white-space: nowrap;
+}
+.rishii-ticker-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+.rishii-ticker-link:hover {
+    text-decoration: underline;
+}
+.rishii-ticker-btn {
+    display: inline-block;
+    margin-left: 16px;
+    padding: 4px 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+@keyframes rishii-scroll {
+    from { transform: translateX(100vw); }
+    to   { transform: translateX(-100%); }
+}
+.rishii-fs { margin-top: 6px; text-align: center; font-size: 12px; font-weight: 600; }
+.rishii-fs-track { height: 6px; margin: 5px auto 0; max-width: 420px; background: rgba(0, 0, 0, 0.18); border-radius: 999px; overflow: hidden; }
+.rishii-fs-fill { height: 100%; background: currentColor; border-radius: 999px; }
+.rishii-ticker-close {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 8px;
+    opacity: 0.8;
+}
+.rishii-ticker-close:hover { opacity: 1; }
+@media (max-width: 768px) {
+    .rishii-ticker { font-size: 13px; padding: 8px 36px 8px 10px; }
+    .rishii-ticker-btn { display: none; }
+}
+
+/* Fixed label: a small badge on the left of the bar. */
+.rishii-ticker-label {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 4px 10px;
+    margin-right: 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+/* Scrolling mode: the label stays put on the left while the text
+   scrolls underneath it. */
+.rishii-ticker--scroll .rishii-ticker-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    margin-right: 0;
+    border-radius: 0;
+    z-index: 2;
+}
+
+/* Offers: a countdown timer and a coupon code on the bar. In
+   Scrolling mode they sit fixed on the right while the text scrolls
+   underneath, like the label on the left; they clear the close
+   button (40px) when it is shown. */
+.rishii-ticker-offers {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.rishii-ticker--scroll .rishii-ticker-offers {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 0 10px;
+    background: var(--rishii-bg);
+}
+.rishii-ticker--scroll.rishii-ticker--has-close .rishii-ticker-offers {
+    right: 40px;
+}
+.rishii-ticker-countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.rishii-ticker-coupon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 4px 2px 8px;
+    border: 1px dashed currentColor;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.rishii-ticker-coupon-code {
+    letter-spacing: 0.03em;
+}
+.rishii-ticker-copy {
+    border: 0;
+    border-radius: 3px;
+    background: var(--rishii-color, #111111);
+    color: var(--rishii-bg, #ffffff);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
