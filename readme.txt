@@ -2,8 +2,8 @@
 Contributors: Kumarrishikesh12
 Tags: announcement bar, scrolling text, offer, popup, ticker
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 3.0.3
+Tested up to: 7.2
+Stable tag: 3.0.4
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -58,7 +58,18 @@ On the Header Offer Bar Text tab, pick one of the 58 ready-made bar designs at t
 = How does the popup work? =
 Only the Schedule tab puts a popup on the site. Go to Offer Bar → Popup Templates, pick a template, edit the text, set the delay and how often it shows, and save it as a template. Or go to Custom Popup / Banner, upload a banner image and add a title, text and coupon code, and save it as a design. Then go to the Schedule tab, add an offer, pick your saved template or design, and set the start and end date/time — the popup goes live when the scheduled offer starts and disappears when it ends. With no scheduled offer live, no popup shows at all. The header offer bar is separate and keeps working with its own settings.
 
+== Screenshots ==
+
+1. Announcement bar and scheduled popup on your storefront — scrolling offer bar on top, popup only while your offer is live.
+2. 58 ready-made bar designs for sales, festivals, shop, news, minimal and coupons — one click to apply.
+3. 12 popup templates for festivals, sales and luxury offers, with countdown and coupon code.
+4. Custom banner popup — use your own banner image with title, text and coupon code.
+5. Schedule your offers — popups show only while a scheduled offer is live, with repeat options.
+
 == Changelog ==
+
+= 3.0.4 =
+* Tested up to WordPress 7.2. No code changed.
 
 = 3.0.3 =
 * Plugin Check reported two EscapeOutput errors for the bar offers HTML on the Header Offer Bar Text tab (the live preview strip and the design cards). The HTML is already escaped inside rishii_bar_offers_html() — every value goes through esc_attr() / esc_html() — so the checker could not see that; the two echoes now carry the same phpcs:ignore comment already used elsewhere in the plugin for this false positive. No output changed.

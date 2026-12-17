@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Kumarrishikesh12 Announcement Offer Bar & Popup
  * Description:       Top header offer bar (static or scrolling) plus a popup offer banner — pick a pre-built template or upload a banner image. Change everything from Offer Bar in the left sidebar — no code edits needed. Email Support: kumarrishikesh12@gmail.com
- * Version:           3.0.3
+ * Version:           3.0.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Kumarrishikesh12
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'RISHII_VERSION', '3.0.3' );
+define( 'RISHII_VERSION', '3.0.4' );
 define( 'RISHII_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'RISHII_OPTION', 'rishii_settings' );
 
